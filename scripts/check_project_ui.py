@@ -113,6 +113,47 @@ def financial_filings(page, origin):
     page.unroute("**/filings.data.json")
 
 
+def technology_stack(page, origin):
+    # Test the map without relying on remote fonts or animation libraries.
+    page.route("https://**/*", lambda route: route.abort())
+    page.goto(origin + "/#architecture")
+    svg = page.locator("#archSvg")
+    svg.scroll_into_view_if_needed()
+    expect(svg.locator(".a-node")).to_have_count(19)
+    expect(svg.locator(".a-edge")).to_have_count(22)
+    page.wait_for_function("""() => {
+        const dot = document.querySelector('#archSvg .a-pt')
+        if (!dot || !dot.hasAttribute('transform')) return false
+        const first = dot.getAttribute('transform')
+        return new Promise(resolve => requestAnimationFrame(() =>
+            resolve(first !== dot.getAttribute('transform'))))
+    }""", timeout=8000)
+    for name, length in [("Reporting", 6), ("AI assistants", 8), ("Optimization", 8)]:
+        page.locator(".flow-choices").get_by_text(name, exact=True).click()
+        expect(svg.locator(".a-edge.path-on")).to_have_count(length)
+    page.locator("#flowPause").click()
+    expect(page.locator("#flowPause")).to_contain_text("Play")
+    page.locator("#flowReplay").click()
+    expect(page.locator("#flowPause")).to_contain_text("Pause")
+    node = svg.locator('[data-key="2-1"]')
+    node.press("Enter")
+    expect(page.locator("#archReadout")).to_contain_text("Account 360")
+    node.press("Escape")
+    expect(svg.locator(".a-edge.path-on")).to_have_count(8)
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.emulate_media(reduced_motion="reduce")
+    page.reload()
+    expect(page.locator("#flowPause")).to_contain_text("Play")
+    mobile = page.locator("#mobileFlow")
+    expect(mobile.locator("button")).to_have_count(19)
+    mobile.get_by_text("Dynamics 365", exact=True).click()
+    expect(mobile).to_contain_text("40-entity")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.emulate_media(reduced_motion="no-preference")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    page.unroute("https://**/*")
+
+
 def main():
     handler = functools.partial(QuietHandler, directory=str(ROOT))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
@@ -126,6 +167,7 @@ def main():
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             for check in (
+                technology_stack,
                 finance_policy,
                 crm_cohorts,
                 contract_review,
