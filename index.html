@@ -708,6 +708,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
 .mobile-flow{display:grid;gap:14px;position:relative;margin-block:20px 12px}
 .flow-stage{position:relative;padding-left:25px}
 .flow-stage:not(:last-child)::before{content:"";position:absolute;left:5px;top:10px;bottom:-24px;width:2px;background:var(--rule-soft)}
+.flow-stage.lit:not(:last-child)::before{background:linear-gradient(to bottom,var(--accent) 0%,var(--accent) var(--travel,0%),var(--rule-soft) var(--travel,0%))}
 .flow-stage::after{content:"";position:absolute;left:1px;top:4px;width:10px;height:10px;background:var(--surface);border:2px solid var(--accent);border-radius:50%}
 .flow-stage.lit::after{background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
 .flow-stage h3{font:600 .78rem/1.5 var(--font-mono);letter-spacing:.05em;color:var(--accent);margin:0 0 7px}
@@ -1263,6 +1264,8 @@ section[id], footer[id] { scroll-margin-top: 0; }
     var mode=0, pinned='', hover='', paused=reduced, elapsed=0, frame=0, last=0, visible=false;
     var stages=[], dots=[], active=[], route=[], lastBeat=-1;
     var small=window.matchMedia('(max-width:960px)');
+    var preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    preference.addEventListener('change',function(e){if(e.matches){paused=true;elapsed=0;render();sync();}});
     TIERS.forEach(function(t,i){
       var stage=document.createElement('div');stage.className='flow-stage';
       var label=document.createElement('h3');label.textContent='0'+(i+1)+'  /  '+t.label;
@@ -1327,7 +1330,14 @@ section[id], footer[id] { scroll-margin-top: 0; }
         stages.forEach(function(s,i){s.box.classList.toggle('lit',!paused&&!pinned&&!hover&&i===(route.length?Number(route[beat][0]):beat));});
         Object.keys(nodeEls).forEach(function(k){mark(k,'pulse',!paused&&(!route.length?small.matches&&!pinned&&!hover&&Number(k[0])===beat:k===route[beat]));});
       }
-      if(small.matches)return;
+      if(small.matches){
+        if(!paused&&!hover&&!pinned){
+          var stage=route.length?Number(route[beat][0]):beat;
+          var next=route.length&&route[beat+1]?Number(route[beat+1][0]):stage+1;
+          stages[stage].box.style.setProperty('--travel',next===stage?'0%':Math.min(100,Math.max(0,(step-beat-.18)*132))+'%');
+        }
+        return;
+      }
       active.forEach(function(i,j){
         var e=edgeEls[i], dot=dots[i], seq=route.length>0;
         if((paused&&elapsed===0)||(seq&&beat!==j)){dot.style.display='none';return;}
