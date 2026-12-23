@@ -87,11 +87,11 @@ footer{color:var(--muted);font-size:.85rem;margin-top:24px}
 details summary{cursor:pointer;color:var(--accent)}
 .sr{position:absolute;left:-9999px}
 </style>
-</head>
+<link rel="stylesheet" href="../../portfolio-ui.css"><script src="../../portfolio-ui.js" data-area="3" data-layout="explorer"></script></head>
 <body>
 <div class="wrap">
 <header class="top">
-  <button class="themebtn alt" id="themebtn" type="button" aria-label="Toggle light or dark theme">Theme</button>
+
   <h1>Chemical Peers Ontology Explorer</h1>
   <p class="lede">A portable, Workshop-style app over a Foundry-style ontology of US chemical plants. It joins three public sources (EPA Risk Management Program filings and accident histories, OSHA Form 300A injury logs, OSHA Severe Injury Reports) into <span data-n="object_types">12</span> object types and <span data-n="link_types">15</span> link types. It runs entirely in your browser from one vendored JSON file. It needs no Palantir account and uses no employer data. It is an independent design and is not affiliated with or endorsed by Palantir.</p>
   <div class="stats" aria-label="Headline counts">
@@ -175,13 +175,7 @@ function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
 function row(cols,rowv){var o={};cols.forEach(function(c,i){o[c]=rowv[i]});return o}
 
 /* theme */
-(function(){var b=$("themebtn");
-  try{var t=localStorage.getItem("peers-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
-  b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme");
-    if(!cur)cur=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-    var nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
-    try{localStorage.setItem("peers-theme",nx)}catch(e){}});
-})();
+
 
 fetch("data.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(init).catch(function(e){
   var m=el("div",{class:"banner",text:"Could not load data.json ("+e.message+"). If you opened this file directly, serve the folder over HTTP."});
