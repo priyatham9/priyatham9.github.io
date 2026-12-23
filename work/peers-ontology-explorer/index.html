@@ -87,11 +87,167 @@ footer{color:var(--muted);font-size:.85rem;margin-top:24px}
 details summary{cursor:pointer;color:var(--accent)}
 .sr{position:absolute;left:-9999px}
 </style>
-</head>
+<style>html:root{--pf:#192130;--pl:#d6dce5;--pb:#fff;--pm:#526073;--pw:#f1f4f8;--pac:#354866}
+html:root[data-theme=dark]{--pf:#edf2fb;--pl:#354155;--pb:#151c27;--pm:#b2c0d3;--pw:#222e40;--pac:#d6e0ef}
+html:root[data-area="1"][data-theme=dark]{--pac:#98bcff}html:root[data-area="3"][data-theme=dark]{--pac:#ceb4ff;--pb:#1c1928;--pw:#2c2640;--pl:#433b58}
+body .pc-strip,body .pc-route,body .pc-quick{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;font:600 14px/1.45 system-ui;letter-spacing:normal;text-transform:none;color:var(--pf);background:transparent;padding:12px 4%;max-width:1240px;margin:auto;box-sizing:border-box}
+body .pc-strip{border-bottom:1px solid var(--pl);gap:8px}body .pc-strip a{margin-right:auto}
+body .pc-route{justify-content:center;border-top:1px solid var(--pl);padding-block:24px}
+body .pc-quick{gap:10px 16px;font-size:13px;border-bottom:1px solid var(--pl)}
+body :is(.pc-strip,.pc-route,.pc-quick) a{display:inline-flex;align-items:center;gap:7px;color:var(--pf);text-decoration:none;border:none;background:none;padding:5px 0;font:inherit}
+body :is(.pc-strip,.pc-route,.pc-quick) a:before{content:"";width:8px;height:8px;background:var(--pt);border-radius:50%}
+body :is(.pc-strip,.pc-route,.pc-quick) a:is(:hover,[aria-current]){text-decoration:underline;text-underline-offset:4px}
+body button.pc-browse,body .pc-strip button.pc-tone,body dialog.pc-directory button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid var(--pl);color:var(--pf);border-radius:9px;padding:0 11px;min-width:38px;width:auto;height:38px;font:600 14px/1 system-ui;letter-spacing:normal;text-transform:none;cursor:pointer;flex:none;box-shadow:none;margin:0}
+body .pc-browse svg{display:block;width:16px;height:16px;fill:currentColor;margin:0}
+body .pc-strip button.pc-tone,body dialog.pc-directory button{font-size:21px;padding:0}
+body dialog.pc-directory{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(860px,94vw);height:fit-content;max-width:94vw;max-height:86vh;max-height:86dvh;overflow:auto;overscroll-behavior:contain;background:var(--pb);color:var(--pf);padding:clamp(16px,3vw,30px);border:1px solid var(--pl);border-radius:18px;box-shadow:0 24px 90px #0005;font:400 15px/1.5 system-ui;letter-spacing:normal;text-align:left;text-transform:none}
+.pc-directory::backdrop{background:#050917ad}
+.pc-directory:not([open]),.pc-directory [hidden]{display:none!important}
+.pc-dtop{display:flex;align-items:center;justify-content:space-between;font-size:clamp(18px,3vw,24px);letter-spacing:-.03em}
+body dialog.pc-directory input{display:block;width:100%;box-sizing:border-box;padding:13px;margin:16px 0 22px;background:var(--pw);color:var(--pf);border:1px solid var(--pl);border-radius:8px;font:400 16px/1.35 system-ui}
+.pc-directory input::placeholder{color:var(--pm)}
+.pc-directory-grid{columns:2;column-gap:32px}
+.pc-dgroup{break-inside:avoid;padding:0 0 18px;border-top:3px solid var(--pt)}
+body .pc-directory a{display:block;color:var(--pf);padding:8px 6px;border:none;border-radius:4px;text-decoration:none;font:500 15px/1.35 system-ui;background:none}
+body .pc-directory a.pc-dmain{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700;margin-top:6px}
+.pc-dmain span,.pc-dhint{color:var(--pm);font:500 13px/1.45 system-ui}
+.pc-dhint{padding:0 6px 9px}
+body .pc-directory a:hover,body button.pc-browse:hover,body .pc-strip button.pc-tone:hover,body dialog.pc-directory button:hover{background:var(--pw);color:var(--pf)}
+body :is(.pc-directory,.pc-strip,.pc-quick,.pc-route) :focus-visible,body button.pc-browse:focus-visible{outline:2px solid var(--pac);outline-offset:2px}
+@media(max-width:1200px){.rs-row .pc-browse span,.topbar-inner .pc-browse span{display:none}body .topbar-inner button.pc-browse,body .rs-row button.pc-browse{padding:0;min-width:34px;height:34px}}
+@media(max-width:660px){.pc-directory-grid{columns:1}body .pc-quick{display:grid;grid-template-columns:1fr 1fr;gap:3px}body .pc-directory a{padding-block:11px}.topbar-inner,.rs-row{column-gap:7px!important}}
+@media print{.pc-strip,.pc-quick,.pc-directory,.pc-route,button.pc-browse{display:none!important}}
+@media screen{
+html[data-theme=dark][data-area] :is(.xlab,.xplot){--xf:var(--pf)!important;--xa:var(--pac)!important;--xp:var(--pw)!important;--xm:var(--pm);--xl:var(--pl)}
+html[data-theme=dark] .xlab{background:var(--pb);color:var(--pf);color-scheme:dark;border-color:var(--pl)}
+html[data-theme=dark] .xlab .xopts button{background:var(--pw);color:var(--pf)}
+html[data-theme=dark] .xlab .xopts button[aria-pressed=true]{background:var(--pac);color:#101521}
+html[data-theme=dark] .xplot :is([fill="#14171f"],[fill="#161820"],[fill="#16181f"]){fill:var(--pac)}
+html[data-theme=dark] .xplot rect:is([fill="#e1e5eb"],[fill="#e2e5eb"],[fill="#ebeff4"],[fill="#edf0f4"]){fill:#394459}
+html[data-theme=dark] .xplot text:is([fill="white"],[fill="#fff"]){fill:#121723}
+html[data-theme=dark] .workbench{--sea:#97beff;--navy:var(--pf);--hint:var(--pm);--ice:#20304a;--linework:#394966;background:var(--pb);color-scheme:dark}
+html[data-theme=dark] .workbench .w-brief{background:#122344}
+html[data-theme=dark] .workbench :is(button,select,.w-fields span,.w-calc,.w-objects>div,.w-rail,.w-check,.w-plate,.w-explain){color:var(--pf);background:var(--pw);border-color:var(--pl)}
+html[data-theme=dark] .workbench :is(button[aria-pressed=true],button.w-go){background:var(--sea);color:#101b30}
+html[data-theme=dark] .workbench .w-note{color:var(--pm)}
+html[data-theme=dark] .w-art{background:#17263d}
+html[data-theme=dark] :is(.w-art,.w-svg,.w-plate) :is([fill="white"],[fill="#fff"],[fill="#ffffff" i],[fill="#eaf1ff"],[fill="#f0f5ff"]):not(text){fill:#253a5b}
+html[data-theme=dark] :is(.w-art,.w-svg,.w-plate) text:not([fill="white"],[fill="#fff"]){fill:#d2e6ff}
+html[data-theme=dark] :is(.w-art,.w-svg,.w-plate) :is([stroke="#102959"],[stroke="#1851cf"],[stroke="#134bcd"]){stroke:#8bbcff}
+html:root[data-theme=dark][data-area]:is([data-layout=plain],[data-layout=lab],[data-layout=hub],[data-layout=gaps]){
+--pc-bg:#10141c;--pc-fg:var(--pf);--pc:var(--pac);--pc-soft:var(--pw);--pc-deep:var(--pac);--paper:#10141c;--surface:var(--pb);--surface-2:var(--pw);--white:var(--pb);--bg:#10141c;--ink:var(--pf);--ink-2:var(--pm);--ink-3:#aab5c7;--line:var(--pl);--rule:var(--pl);--rule-soft:var(--pl);--muted:var(--pm);--wash:var(--pw);--green:var(--pac);background:#10141c;color:var(--pf)}
+html[data-theme=dark]:is([data-layout=plain],[data-layout=lab],[data-layout=hub]) body{background:#10141c!important;color:var(--pf)!important}
+html[data-theme=dark]:is([data-layout=plain],[data-layout=lab],[data-layout=hub]) body :is(header,footer,.card,.box,.panel,.aside,.study,.ev-feature,.ev-index a,.ev-advice,.pc-equation,.tile,.stat,.metric,.kpi,.callout,.result,.chart,.note,.controls,details,summary,table,th,td,input,select,textarea,pre,button:not([aria-pressed=true],.active,.primary,.pc-tone,.pc-browse)){background-color:var(--pb);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark]:is([data-layout=plain],[data-layout=lab],[data-layout=hub]) body :is(h1,h2,h3,h4,p,small,li,dt,dd,label,summary,.lead,.sub,.muted,.kicker,.eyebrow,.caption,.brand,a:not(.btn,.primary)){color:var(--pf)}
+html[data-theme=dark]:is([data-layout=plain],[data-layout=lab],[data-layout=hub]) body :is(.btn.primary,button[aria-pressed=true],button.active){background:var(--pac);color:#10141c}
+html[data-theme=dark][data-layout=hub] main section a{background:var(--pb);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark][data-layout=hub] main section a :is(small,b){color:var(--pac)}
+}
+.pc-reports{margin:52px 0;scroll-margin-top:76px}
+.pc-reports h2{font:650 clamp(24px,3vw,36px)/1.2 system-ui;letter-spacing:-.04em}
+body .pc-reports a{display:grid;grid-template-columns:minmax(175px,1fr) 2fr;gap:12px;padding:18px 6px;border-top:1px solid var(--pl);text-decoration:none;color:var(--pf);font:500 16px/1.45 system-ui}
+.pc-reports a span{color:var(--pm)}
+body .pc-reports a:hover{background:var(--pw)}
+@media(max-width:620px){body .pc-reports a{grid-template-columns:1fr;gap:5px}}
+html[data-theme=dark] :is(.w-plate,#plant-summary,.ev-feature.audit-entry){background:var(--pb);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark] #plant-summary span{color:var(--pm)}
+html[data-theme=dark] .w-plate button{background:var(--pw);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark] .w-plate button:is(:hover,[aria-pressed=true]){background:var(--pac);color:#101624}
+@media(max-width:600px){html[data-layout=report] .topbar .demo-chip{display:none}html[data-layout=report] .topbar .top-right{gap:6px}html[data-layout=report] .crumb{font-size:11px}}
+
+html[data-theme=dark][data-layout=lab] body :is(.preview,.decision,.node.selected,.formula,.badge,.launch:hover,.contract-chain>span,.track){background:var(--pw);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark][data-layout=lab] body :is(.preview-label,.preview-note,.launch,.number,.value){color:var(--pf)}
+html[data-theme=dark][data-layout=lab] body button:not(.secondary,.pc-tone,.pc-browse,.pc-directory button){background:var(--pac);color:#181328}
+</style>
+<script data-area="3" data-layout="explorer">(function portfolio(catalog){
+ const root=document.documentElement,config=document.currentScript.dataset,section=+config.area;
+ const hosts=new Set(['priyatham9.github.io','priyatham-personal-site.vercel.app','priyatham-projects.vercel.app','grounded-chi-five.vercel.app','ehs-osha-analysis.vercel.app','ehs-ai-grounding-eval.vercel.app','ehs-human-factors-ontology.vercel.app','ehs-risk-sem.vercel.app','chemical-safety-gaps.vercel.app']);
+ const media=matchMedia('(prefers-color-scheme: dark)'),valid=x=>x==='light'||x==='dark';
+ const saved=()=>{try{return localStorage.getItem('pc-theme')}catch{return null}};
+ const save=x=>{try{localStorage.setItem('pc-theme',x)}catch{}};
+ const url=new URL(location.href),requested=url.searchParams.get('pcTheme');
+ if(valid(requested)){save(requested);url.searchParams.delete('pcTheme');try{history.replaceState(history.state,'',url)}catch{}}
+ root.dataset.area=section;root.dataset.layout=config.layout;
+ function apply(theme){
+   root.dataset.theme=theme;
+   root.style.colorScheme=theme;
+   document.querySelectorAll('.pc-tone').forEach(b=>{b.setAttribute('aria-label',theme==='dark'?'Use light mode':'Use dark mode');b.title=b.getAttribute('aria-label');b.textContent=theme==='dark'?'☀':'☾'});
+ }
+ const system=()=>media.matches?'dark':'light';
+ apply(valid(requested)?requested:valid(saved())?saved():system());
+ new MutationObserver(()=>{if(valid(root.dataset.theme))applyTone()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ function applyTone(){
+  const t=root.dataset.theme;
+  root.style.colorScheme=t;
+  document.querySelectorAll('.pc-tone').forEach(b=>{b.textContent=t==='dark'?'☀':'☾';b.title=t==='dark'?'Use light mode':'Use dark mode';b.setAttribute('aria-label',b.title)});
+ }
+ media.addEventListener?.('change',()=>{if(!valid(saved()))apply(system())});
+ addEventListener('pageshow',()=>{if(valid(saved())&&saved()!==root.dataset.theme)apply(saved())});
+ addEventListener('storage',e=>{if(e.key==='pc-theme'&&valid(e.newValue))apply(e.newValue)});
+ function themed(href){
+  try{
+   const dest=new URL(href,location.href);
+   if(dest.origin===location.origin||dest.protocol!=='https:'||!hosts.has(dest.hostname)||/\.[a-z0-9]+$/i.test(dest.pathname)&&!dest.pathname.endsWith('.html'))return href;
+   dest.searchParams.set('pcTheme',root.dataset.theme);return dest.href;
+  }catch{return href}
+ }
+ window.portfolioLink=themed;
+ function follow(e){
+  const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download'))return;
+  const before=a.getAttribute('href'),after=themed(before);
+  if(before!==after){a.setAttribute('href',after);setTimeout(()=>{if(a.getAttribute('href')===after)a.setAttribute('href',before)},0)}
+ }
+ document.addEventListener('click',follow,true);document.addEventListener('auxclick',follow,true);
+ document.addEventListener('DOMContentLoaded',()=>{
+  const icons='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>';
+  const links=catalog.map(([title,href,,color],i)=>`<a href="${href}" style="--pt:${color}" ${i===section?'aria-current="true"':''}>${title}</a>`).join('');
+  const resume=config.layout==='resume';
+  if(resume){
+    const init=()=>{let d=document.querySelector('.cmdk-top');if(d&&!document.querySelector('.pc-quick'))d.insertAdjacentHTML('afterend','<div class="pc-quick">'+links+'</div>')};
+    init();document.getElementById('cmdkOpen')?.addEventListener('click',init);
+    return;
+  }
+  const trigger=document.createElement('button');
+  trigger.className='pc-browse';trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-label','Explore portfolio');trigger.title='Explore portfolio';trigger.innerHTML=icons+'<span>Explore</span>';
+  const modal=document.createElement('dialog');modal.className='pc-directory';modal.setAttribute('aria-label','Explore portfolio');
+  modal.innerHTML=`<div class="pc-dtop"><strong>Explore the portfolio</strong><button aria-label="Close portfolio" type="button">×</button></div><input type="search" placeholder="Find a project, report or topic" aria-label="Search portfolio" autocomplete="off"><div class="pc-directory-grid">${catalog.map(([title,href,description,color,projects],i)=>`<div class="pc-dgroup" style="--pt:${color}"><a class="pc-dmain" href="${href}">${title} <span>${i===section?'Current section':'↗'}</span></a><div class="pc-dhint">${description}</div>${projects.map(([name,path])=>`<a class="pc-deep" href="${/^https:/.test(path)?path:href+path}">${name}</a>`).join('')}</div>`).join('')}</div><div class="pc-empty" hidden>No matches. Try “sales”, “AI” or “plant”.</div>`;
+  document.body.append(modal);
+  const input=modal.querySelector('input');
+  function filter(){
+   let n=0;const q=input.value.trim().toLowerCase();
+   modal.querySelectorAll('.pc-dgroup').forEach(group=>{
+    const all=group.querySelector('.pc-dmain').textContent.toLowerCase().includes(q);
+    let match=all;
+    group.querySelectorAll('.pc-deep').forEach(a=>{a.hidden=!all&&!a.textContent.toLowerCase().includes(q);if(!a.hidden)match=true});
+    group.hidden=!match;if(match)n++;
+   });modal.querySelector('.pc-empty').hidden=n>0;
+  }
+  input.oninput=filter;
+  input.onkeydown=e=>{if(e.key==='Enter'){const list=modal.querySelectorAll('.pc-dgroup:not([hidden]) .pc-deep:not([hidden])');if(list.length===1)list[0].click()}};
+  trigger.onclick=()=>{input.value='';filter();modal.showModal();modal.scrollTop=0;modal.querySelector('button').focus({preventScroll:true})};
+  modal.querySelector('button').onclick=()=>modal.close();
+  modal.addEventListener('click',e=>{if(e.target.closest('a')||e.target===modal&&!(e.clientX>=modal.getBoundingClientRect().left&&e.clientX<=modal.getBoundingClientRect().right&&e.clientY>=modal.getBoundingClientRect().top&&e.clientY<=modal.getBoundingClientRect().bottom))modal.close()});
+  const rs=document.querySelector('.rs-row'),top=document.querySelector('.topbar-inner'),toggle=document.querySelector('#themeToggle');
+  if(rs){rs.insertBefore(trigger,rs.querySelector('.rs-sep')||rs.querySelector('#rs-find')||null)}
+  else if(top&&toggle){toggle.before(trigger)}
+  else{
+   let bar=document.createElement('div');bar.className='pc-strip';
+   bar.innerHTML=`<a href="${catalog[section][1]}" style="--pt:${catalog[section][3]}">${catalog[section][0]}</a><button class="pc-tone" type="button"></button>`;
+   bar.querySelector('button').before(trigger);
+   const first=document.querySelector('body > .skip,body > .skip-link');
+   if(first)first.after(bar);else document.body.prepend(bar);
+   bar.querySelector('.pc-tone').onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';save(t);apply(t);document.dispatchEvent(new CustomEvent('rs-themechange',{detail:{theme:t}}))};
+  }
+  applyTone();
+  let foot=document.querySelector('.pc-route');
+  if(!foot){foot=document.createElement('nav');foot.className='pc-route';foot.setAttribute('aria-label','Portfolio destinations');document.body.append(foot)}
+  foot.innerHTML=links;
+ });
+})([["Résumé","https://priyatham9.github.io/","Career, skills and credentials","#0d865e",[["Selected work","#work"],["Technology stack","#architecture"],["Experience","#experience"],["Contact","#contact"]]],["Case studies","https://priyatham-personal-site.vercel.app/work/","How I designed and delivered six projects","#356ddd",[["Global Gensuite rollout","gensuite-refresh.html"],["Micro Market Model","micro-market-model.html"],["EHS Insight Hub","insight-hub.html"],["Enterprise AI agents","agent-layer.html"],["Plant Blueprint · simulation","plant-blueprint.html"],["OSHA review workflow","safety-ontology.html"]]],["Research","https://grounded-chi-five.vercel.app/","Investigations, data and working papers","#8492a9",[["Compare the findings","investigations.html"],["OSHA injury rates","https://ehs-osha-analysis.vercel.app/"],["AI retrieval audit","https://ehs-ai-grounding-eval.vercel.app/"],["Human factors","https://ehs-human-factors-ontology.vercel.app/"],["Statistical models","https://ehs-risk-sem.vercel.app/"],["Chemical plant safety","https://chemical-safety-gaps.vercel.app/"],["Working papers","#papers"]]],["Analytics","https://priyatham-projects.vercel.app/","Interactive tools, reports and labs","#9464ed",[["Benchmarks","ehs-benchmarks/"],["Chemical peers","ehs-chemical-peers/"],["Cost and payback","ehs-capitals-calculator/"],["All reports","#reports"],["Analytical labs","https://priyatham9.github.io/labs/"],["Sales pipeline","https://priyatham-personal-site.vercel.app/reports/d365-data-strategy/"],["Supply chain simulator","https://priyatham-personal-site.vercel.app/reports/value-chain-twin/"],["Safety metrics","https://priyatham-personal-site.vercel.app/reports/ehs-metrics-command/"],["Verifiable AI answers","https://priyatham-personal-site.vercel.app/reports/verifiable-answers/"],["Research findings","https://priyatham-personal-site.vercel.app/reports/findings-digest/"],["Accident trends","https://priyatham-personal-site.vercel.app/reports/rmp-accident-insights/"],["Linked data workflows","https://priyatham-personal-site.vercel.app/foundry-style/"]]]]);</script></head>
 <body>
 <div class="wrap">
 <header class="top">
-  <button class="themebtn alt" id="themebtn" type="button" aria-label="Toggle light or dark theme">Theme</button>
+
   <h1>Chemical Peers Ontology Explorer</h1>
   <p class="lede">A portable, Workshop-style app over a Foundry-style ontology of US chemical plants. It joins three public sources (EPA Risk Management Program filings and accident histories, OSHA Form 300A injury logs, OSHA Severe Injury Reports) into <span data-n="object_types">12</span> object types and <span data-n="link_types">15</span> link types. It runs entirely in your browser from one vendored JSON file. It needs no Palantir account and uses no employer data. It is an independent design and is not affiliated with or endorsed by Palantir.</p>
   <div class="stats" aria-label="Headline counts">
@@ -175,13 +331,7 @@ function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
 function row(cols,rowv){var o={};cols.forEach(function(c,i){o[c]=rowv[i]});return o}
 
 /* theme */
-(function(){var b=$("themebtn");
-  try{var t=localStorage.getItem("peers-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
-  b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme");
-    if(!cur)cur=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-    var nx=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nx);
-    try{localStorage.setItem("peers-theme",nx)}catch(e){}});
-})();
+
 
 fetch("data.json").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(init).catch(function(e){
   var m=el("div",{class:"banner",text:"Could not load data.json ("+e.message+"). If you opened this file directly, serve the folder over HTTP."});
