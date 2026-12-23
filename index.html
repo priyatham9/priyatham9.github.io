@@ -744,7 +744,9 @@ section[id], footer[id] { scroll-margin-top: 0; }
 html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part],.arc-step,.arc-fill){transform:none!important;opacity:1!important;visibility:visible!important;clip-path:none!important}
 @media print{.pc-route{display:none!important}}html:root[data-theme="light"]{--paper:#fff;--accent:#006545;--accent-wash:#e7f6ed}
 .flow-choices{margin-inline:auto}#architecture .flow-choices button{min-height:44px;border-radius:6px}
-</style></head>
+</style><link rel="stylesheet" href="portfolio-ui.css">
+<script src="portfolio-ui.js" data-area="0" data-layout="resume"></script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -756,7 +758,7 @@ html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part]
     <nav class="topnav" id="topnav" aria-label="Primary">
       <a href="#work">Work</a><a href="#experience">Experience</a><a href="#focus">Skills</a><a href="#wins">Awards</a><a href="#education">Education</a><a href="#certifications">Credentials</a><a href="#contact">Contact</a>
     </nav>
-    <button class="cmdk-open" id="cmdkOpen" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">Jump to <kbd>/</kbd></button>
+    <button class="cmdk-open" id="cmdkOpen" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">Explore <kbd>/</kbd></button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="topnav"><span class="mb-ic" aria-hidden="true"></span>Menu</button>
     <button class="toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
@@ -906,7 +908,7 @@ html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part]
           <span class="pi-side"><span class="pi-num">12</span><span class="pi-cap">ontology object types behind one EHS widget</span><span class="pi-cta">Read the case study &rarr;</span></span>
         </a>
       </li></ol>
-    <div id="reports"><a href="https://priyatham-personal-site.vercel.app/reports/d365-data-strategy/">Data strategy report ↗</a><a href="https://priyatham-personal-site.vercel.app/reports/value-chain-twin/">Supply chain model ↗</a><a id="labs" href="/labs/">Interactive projects ↗</a></div>
+    <div id="reports"><a href="https://grounded-chi-five.vercel.app/">Research ↗</a><a href="https://priyatham-projects.vercel.app/">Analytics &amp; reports ↗</a><a id="labs" href="https://priyatham9.github.io/labs/">Interactive labs ↗</a></div>
     </div>
   </div>
 </section>
@@ -1454,9 +1456,10 @@ html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part]
   items.push({ t: "Switch colour theme", k: "Action", run: function () { document.getElementById("themeToggle").click(); } });
   items.push({ t: "Email Priyatham", k: "Action", go: "mailto:priyatham9@gmail.com" });
 
+  [{"k":"Case studies","t":"Global Gensuite rollout","go":"https://priyatham-personal-site.vercel.app/work/gensuite-refresh.html"},{"k":"Case studies","t":"Micro Market Model","go":"https://priyatham-personal-site.vercel.app/work/micro-market-model.html"},{"k":"Case studies","t":"EHS Insight Hub","go":"https://priyatham-personal-site.vercel.app/work/insight-hub.html"},{"k":"Case studies","t":"Enterprise AI agents","go":"https://priyatham-personal-site.vercel.app/work/agent-layer.html"},{"k":"Case studies","t":"Plant Blueprint · simulation","go":"https://priyatham-personal-site.vercel.app/work/plant-blueprint.html"},{"k":"Case studies","t":"OSHA review workflow","go":"https://priyatham-personal-site.vercel.app/work/safety-ontology.html"},{"k":"Research","t":"Compare the findings","go":"https://grounded-chi-five.vercel.app/investigations.html"},{"k":"Research","t":"OSHA injury rates","go":"https://ehs-osha-analysis.vercel.app/"},{"k":"Research","t":"AI retrieval audit","go":"https://ehs-ai-grounding-eval.vercel.app/"},{"k":"Research","t":"Human factors","go":"https://ehs-human-factors-ontology.vercel.app/"},{"k":"Research","t":"Statistical models","go":"https://ehs-risk-sem.vercel.app/"},{"k":"Research","t":"Chemical plant safety","go":"https://chemical-safety-gaps.vercel.app/"},{"k":"Research","t":"Working papers","go":"https://grounded-chi-five.vercel.app/#papers"},{"k":"Analytics","t":"Benchmarks","go":"https://priyatham-projects.vercel.app/ehs-benchmarks/"},{"k":"Analytics","t":"Chemical peers","go":"https://priyatham-projects.vercel.app/ehs-chemical-peers/"},{"k":"Analytics","t":"Cost and payback","go":"https://priyatham-projects.vercel.app/ehs-capitals-calculator/"},{"k":"Analytics","t":"All reports","go":"https://priyatham-projects.vercel.app/#reports"},{"k":"Analytics","t":"Analytical labs","go":"https://priyatham9.github.io/labs/"},{"k":"Analytics","t":"Sales pipeline","go":"https://priyatham-personal-site.vercel.app/reports/d365-data-strategy/"},{"k":"Analytics","t":"Supply chain simulator","go":"https://priyatham-personal-site.vercel.app/reports/value-chain-twin/"},{"k":"Analytics","t":"Safety metrics","go":"https://priyatham-personal-site.vercel.app/reports/ehs-metrics-command/"},{"k":"Analytics","t":"Verifiable AI answers","go":"https://priyatham-personal-site.vercel.app/reports/verifiable-answers/"},{"k":"Analytics","t":"Research findings","go":"https://priyatham-personal-site.vercel.app/reports/findings-digest/"},{"k":"Analytics","t":"Accident trends","go":"https://priyatham-personal-site.vercel.app/reports/rmp-accident-insights/"},{"k":"Analytics","t":"Linked data workflows","go":"https://priyatham-personal-site.vercel.app/foundry-style/"}].forEach(function(entry){if(!items.some(function(item){return item.go===entry.go}))items.push(entry)});
   var dlg = document.createElement("dialog");
   dlg.className = "cmdk"; dlg.setAttribute("aria-label", "Jump to");
-  dlg.innerHTML = '<div class="cmdk-top"><label class="sr-only" for="cmdkInput">Search work, experience and credentials</label><input id="cmdkInput" type="text" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" placeholder="Jump to a section or case study" autocomplete="off" spellcheck="false"><button type="button" class="cmdk-x" aria-label="Close">Esc</button></div><ul id="cmdkList" role="listbox" aria-label="Results"></ul><div class="cmdk-foot"><span class="cmdk-keys">Up/Down to move · Enter to open · Esc to close</span><span class="cmdk-n" role="status" aria-live="polite"></span></div>';
+  dlg.innerHTML = '<div class="cmdk-top"><label class="sr-only" for="cmdkInput">Search work, experience and credentials</label><input id="cmdkInput" type="text" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" placeholder="Search projects, reports and résumé" autocomplete="off" spellcheck="false"><button type="button" class="cmdk-x" aria-label="Close">Esc</button></div><ul id="cmdkList" role="listbox" aria-label="Results"></ul><div class="cmdk-foot"><span class="cmdk-keys">Up/Down to move · Enter to open · Esc to close</span><span class="cmdk-n" role="status" aria-live="polite"></span></div>';
   document.body.appendChild(dlg);
   var input = dlg.querySelector("input"), list = dlg.querySelector("ul"), sel = 0, view = [];
   function render() {
@@ -1472,7 +1475,7 @@ html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part]
     var it = view[i]; if (!it) return; dlg.close();
     if (it.run) return it.run();
     if (it.go.charAt(0) === "#") { var t = document.querySelector(it.go); if (t) { t.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); history.replaceState(null, "", it.go); var f = t.querySelector("h2") || t; f.setAttribute("tabindex", "-1"); f.focus({ preventScroll: true }); } }
-    else location.href = it.go;
+    else location.href = window.portfolioLink ? window.portfolioLink(it.go) : it.go;
   }
   var opener = null;
   function open() { opener = document.activeElement; input.value = ""; sel = 0; render(); dlg.showModal(); input.focus(); }
