@@ -681,12 +681,12 @@ section[id], footer[id] { scroll-margin-top: 0; }
 #architecture{padding:26px 0 10px;border-bottom:1px solid var(--rule-soft)}
 #architecture .arch-head{border:0;align-items:center}
 .arch-head h2{margin:0}
-.flow-controls,.flow-choices,.flow-play{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.flow-controls,.flow-choices{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .flow-controls{justify-content:space-between;gap:12px}
 .flow-controls button,.mobile-flow button{background:var(--surface);color:var(--ink-2);font:600 .89rem/1.2 var(--font-sans);border:1px solid var(--rule-soft);border-radius:6px;min-height:44px;cursor:pointer;padding:10px 15px}
 .flow-controls button:hover,.mobile-flow button:hover{border-color:var(--accent)}
 .flow-controls [aria-pressed=true],.mobile-flow .hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.flow-play button{border-color:transparent;color:var(--accent);font-family:var(--font-mono);font-size:.8rem}
+
 #flowNote{margin:14px 0 0;font-size:.96rem;color:var(--ink-2);line-height:1.45}
 #architecture .arch-body{padding-top:6px}
 #archSvg{min-width:0;background:radial-gradient(var(--grid-dot) .8px,transparent .9px) 0 0/14px 14px}
@@ -720,12 +720,31 @@ section[id], footer[id] { scroll-margin-top: 0; }
 .flow-stage p{font-size:.9rem;line-height:1.4;margin-top:8px}
 #architecture .arch-readout{display:none}
 .flow-controls{gap:4px}
-.flow-play button{padding-inline:6px}
+
 }
-@media(max-width:600px){.flow-choices{display:grid;grid-template-columns:1fr 1fr;width:100%}.flow-controls button{padding:8px}.flow-play{margin-left:auto}}
+@media(max-width:600px){.flow-choices{display:grid;grid-template-columns:1fr 1fr;width:100%}.flow-controls button{padding:8px}}
 @media(prefers-reduced-motion:reduce){#architecture *{transition:none!important}}
 </style>
-</head>
+<script>
+(function(){
+ const root=document.documentElement;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const net=navigator.connection;
+ function update(){
+   const quiet=media.matches || !!net?.saveData || navigator.deviceMemory<=2 || navigator.hardwareConcurrency<=2 || new URLSearchParams(location.search).get('reduced')==='1';
+   root.classList.toggle('is-still', quiet);
+   root.classList.toggle('motion-reduced', quiet);
+   document.dispatchEvent(new Event('portfolio-motion'));
+ }
+ update();
+ media.addEventListener?.('change',update);
+ net?.addEventListener?.('change',update);
+})();
+</script><style>html.is-still,html.is-still *,html.is-still *::after,html.is-still *::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+html.is-still :is(.reveal,.fx,.line-in,.gs-name,.gs-statement,[data-m-hero-part],.arc-step,.arc-fill){transform:none!important;opacity:1!important;visibility:visible!important;clip-path:none!important}
+@media print{.pc-route{display:none!important}}html:root[data-theme="light"]{--paper:#fff;--accent:#006545;--accent-wash:#e7f6ed}
+.flow-choices{margin-inline:auto}#architecture .flow-choices button{min-height:44px;border-radius:6px}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -775,7 +794,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
     <div role="group" aria-label="Explore a data path" class="flow-choices">
       <button type="button" aria-pressed="true">Full stack</button><button type="button" aria-pressed="false">Reporting</button><button type="button" aria-pressed="false">AI assistants</button><button type="button" aria-pressed="false">Optimization</button>
     </div>
-    <div class="flow-play"><button id="flowReplay" type="button">↻ Replay</button><button type="button" id="flowPause">Ⅱ Pause</button></div>
+
   </div>
   <div class="wrap"><p id="flowNote">Select a tool to see what it connects to, or follow a path from source to outcome.</p></div>
   <div class="arch-body">
@@ -1142,7 +1161,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
     try { localStorage.setItem("pc-theme", next); } catch (e) {}
   });
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]reduced=1\b/.test(location.search);
+  var reduced = document.documentElement.classList.contains("is-still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]reduced=1\b/.test(location.search);
 
   /* ============ interactive architecture map ============ */
   (function buildArch() {
@@ -1257,15 +1276,17 @@ section[id], footer[id] { scroll-margin-top: 0; }
 
     var mobile=document.getElementById('mobileFlow');
     var controls=Array.from(document.querySelectorAll('.flow-choices button'));
-    var pause=document.getElementById('flowPause'), replay=document.getElementById('flowReplay');
+
     var note=document.getElementById('flowNote'), initial=readout.innerHTML;
     var notes=[note.textContent,'Executive reporting · SAP transactions move through Databricks and Unity Catalog into Power BI for board reporting.','AI assistants · Dynamics 365 records connect to the Foundry ontology so teams can query customer data in plain language.','Optimization · A sample path from operational records through a digital twin to a model that ranks commercial opportunities.'];
     var paths=[[],[0,5,6,7,10,19],[1,5,6,7,8,11,14,15],[0,5,6,7,8,9,13,17]];
     var mode=0, pinned='', hover='', paused=reduced, elapsed=0, frame=0, last=0, visible=false;
     var stages=[], dots=[], active=[], route=[], lastBeat=-1;
     var small=window.matchMedia('(max-width:960px)');
-    var preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-    preference.addEventListener('change',function(e){if(e.matches){paused=true;elapsed=0;render();sync();}});
+    document.addEventListener('portfolio-motion',function(){
+      paused=document.documentElement.classList.contains('is-still');
+      elapsed=0;lastBeat=-1;render();sync();
+    });
     TIERS.forEach(function(t,i){
       var stage=document.createElement('div');stage.className='flow-stage';
       var label=document.createElement('h3');label.textContent='0'+(i+1)+'  /  '+t.label;
@@ -1319,11 +1340,11 @@ section[id], footer[id] { scroll-margin-top: 0; }
       }
       controls.forEach(function(b,i){b.setAttribute('aria-pressed',String(mode===i&&!pinned));});
       note.textContent=pinned?'Select the same tool again to return to the diagram.':notes[mode];
-      pause.textContent=paused?'▶ Play':'Ⅱ Pause';
+
       draw();
     }
     function draw(){
-      var step=route.length?elapsed/820%route.length:elapsed/1300%5;
+      var step=route.length?elapsed/4600*route.length%route.length:elapsed/920%5;
       var beat=Math.floor(step);
       if(beat!==lastBeat){
         lastBeat=beat;
@@ -1349,16 +1370,20 @@ section[id], footer[id] { scroll-margin-top: 0; }
     }
     function tick(now){
       frame=0;if(paused||!visible||document.hidden)return;
-      if(last)elapsed+=Math.min(60,now-last);last=now;draw();frame=requestAnimationFrame(tick);
+      if(last && now-last<32){frame=requestAnimationFrame(tick);return;}
+      if(last)elapsed+=Math.min(150,now-last);
+      last=now;
+      if(elapsed>=4700){paused=true;elapsed=0;lastBeat=-1;render();return;}
+      draw();frame=requestAnimationFrame(tick);
     }
     function sync(){
       if(frame)cancelAnimationFrame(frame);frame=0;last=0;
       if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
     }
-    function select(i){mode=i;pinned=hover='';elapsed=0;render();sync();}
+    function select(i){paused=document.documentElement.classList.contains('is-still');lastBeat=-1;mode=i;pinned=hover='';elapsed=0;render();sync();}
     controls.forEach(function(b,i){b.onclick=function(){select(i);};});
-    pause.onclick=function(){paused=!paused;render();sync();};
-    replay.onclick=function(){paused=false;select(mode);};
+
+
     Object.keys(nodeEls).forEach(function(k){
       var n=nodeEls[k];
       function toggle(){hover='';pinned=pinned===k?'':k;render();}
