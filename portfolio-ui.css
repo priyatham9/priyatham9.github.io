@@ -65,3 +65,7 @@ html[data-theme=dark] #plant-summary span{color:var(--pm)}
 html[data-theme=dark] .w-plate button{background:var(--pw);color:var(--pf);border-color:var(--pl)}
 html[data-theme=dark] .w-plate button:is(:hover,[aria-pressed=true]){background:var(--pac);color:#101624}
 @media(max-width:600px){html[data-layout=report] .topbar .demo-chip{display:none}html[data-layout=report] .topbar .top-right{gap:6px}html[data-layout=report] .crumb{font-size:11px}}
+
+html[data-theme=dark][data-layout=lab] body :is(.preview,.decision,.node.selected,.formula,.badge,.launch:hover,.contract-chain>span,.track){background:var(--pw);color:var(--pf);border-color:var(--pl)}
+html[data-theme=dark][data-layout=lab] body :is(.preview-label,.preview-note,.launch,.number,.value){color:var(--pf)}
+html[data-theme=dark][data-layout=lab] body button:not(.secondary,.pc-tone,.pc-browse,.pc-directory button){background:var(--pac);color:#181328}

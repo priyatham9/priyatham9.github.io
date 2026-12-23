@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = ('index.html', '404.html')
-OPTIONAL_PUBLIC_FILES = ('og.png', 'og.svg')
+OPTIONAL_PUBLIC_FILES = ('og.png', 'og.svg', 'portfolio-ui.js', 'portfolio-ui.css')
 PUBLIC_DIRS = ('assets', 'labs', 'work/peers-ontology-explorer')
 EXTENSIONS = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.jpeg',
               '.webp', '.avif', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.txt', '.pdf', '.csv'}
