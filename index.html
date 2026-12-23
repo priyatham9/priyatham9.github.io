@@ -1279,7 +1279,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
     edgeEls.forEach(function(e,i){
       var length=e.el.getTotalLength();e.samples=[];
       for(var j=0;j<=64;j++)e.samples.push(e.el.getPointAtLength(j*length/64));
-      var group=el('g',{'pointer-events':'none'});
+      var group=el('g',{'class':'a-pt','data-edge':i,'pointer-events':'none'});
       var halo=el('circle',{r:8,fill:'var(--accent)',opacity:'.15'});
       var core=el('circle',{r:3.1,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':1});
       group.append(halo,core);gPts.appendChild(group);dots.push(group);
@@ -1297,7 +1297,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
       edgeEls.forEach(function(e,i){
         var connected=!!key&&(e.from===key||e.to===key);
         var path=!key&&mode!==0&&paths[mode].includes(i);
-        e.el.classList.toggle('hot',connected);e.el.classList.toggle('path-on',path);
+        dots[i].classList.toggle('hot',connected);e.el.classList.toggle('hot',connected);e.el.classList.toggle('path-on',path);
         e.el.classList.toggle('quiet',!!mode&&!key&&!path);
         if(connected)mark(e.from===key?e.to:e.from,'near',true);
         if(path){mark(e.from,'path-on',true);mark(e.to,'path-on',true);}
