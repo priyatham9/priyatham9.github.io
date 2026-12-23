@@ -677,6 +677,54 @@ section[id], footer[id] { scroll-margin-top: 0; }
 @media(max-width:860px){.cv-intro{grid-template-columns:1fr;gap:28px;padding-block:44px 32px}.cv-intro h1{font-size:min(11.7vw,4.6rem)}.cv-summary p{font-size:1rem}.cv-links{gap:16px}.cv-label{font-size:.76rem}#impact a{padding:18px 12px 18px 0}}
 @media(max-width:480px){.cv-links a.btn{padding:12px 10px;letter-spacing:.025em}.cv-links{gap:12px}.cv-links a:not(.btn){font-size:.875rem}}
 </style>
+<style>
+#architecture{padding:26px 0 10px;border-bottom:1px solid var(--rule-soft)}
+#architecture .arch-head{border:0;align-items:center}
+.arch-head h2{margin:0}
+.flow-controls,.flow-choices,.flow-play{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.flow-controls{justify-content:space-between;gap:12px}
+.flow-controls button,.mobile-flow button{background:var(--surface);color:var(--ink-2);font:600 .89rem/1.2 var(--font-sans);border:1px solid var(--rule-soft);border-radius:6px;min-height:44px;cursor:pointer;padding:10px 15px}
+.flow-controls button:hover,.mobile-flow button:hover{border-color:var(--accent)}
+.flow-controls [aria-pressed=true],.mobile-flow .hot{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.flow-play button{border-color:transparent;color:var(--accent);font-family:var(--font-mono);font-size:.8rem}
+#flowNote{margin:14px 0 0;font-size:.96rem;color:var(--ink-2);line-height:1.45}
+#architecture .arch-body{padding-top:6px}
+#archSvg{min-width:0;background:radial-gradient(var(--grid-dot) .8px,transparent .9px) 0 0/14px 14px}
+#archSvg .a-box{rx:6px;stroke-width:1.1}
+#archSvg .a-node:focus-visible .a-box{stroke:var(--ink);stroke-width:2.5}
+.a-node.path-on .a-box{fill:var(--accent-wash);stroke:var(--accent)}
+.a-node.path-on .a-label{fill:var(--ink)}
+.a-node.pulse .a-box{fill:var(--accent);stroke:var(--accent)}
+.a-node.pulse .a-label{fill:var(--accent-ink)}
+#archSvg.dim .a-node:not(.hot) .a-label{opacity:.68}
+#archSvg.dim .a-node.near .a-box{opacity:1;fill:var(--accent-wash)}
+#archSvg .a-edge.path-on{stroke:var(--accent);stroke-width:2;opacity:.65}
+#archSvg .a-edge.quiet{opacity:.45}
+#archSvg .a-pt{pointer-events:none}
+.arch-readout{padding-top:12px;min-height:70px;align-items:baseline}
+.mobile-flow{display:none}
+@media(max-width:960px){
+#architecture .arch-body{display:none}
+.mobile-flow{display:grid;gap:14px;position:relative;margin-block:20px 12px}
+.flow-stage{position:relative;padding-left:25px}
+.flow-stage:not(:last-child)::before{content:"";position:absolute;left:5px;top:10px;bottom:-24px;width:2px;background:var(--rule-soft)}
+.flow-stage.lit:not(:last-child)::before{background:linear-gradient(to bottom,var(--accent) 0%,var(--accent) var(--travel,0%),var(--rule-soft) var(--travel,0%))}
+.flow-stage::after{content:"";position:absolute;left:1px;top:4px;width:10px;height:10px;background:var(--surface);border:2px solid var(--accent);border-radius:50%}
+.flow-stage.lit::after{background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
+.flow-stage h3{font:600 .78rem/1.5 var(--font-mono);letter-spacing:.05em;color:var(--accent);margin:0 0 7px}
+.flow-stage div{display:flex;flex-wrap:wrap;gap:5px}
+.mobile-flow button{padding:8px 10px;font-size:.85rem}
+.mobile-flow .path-on,.mobile-flow .near{background:var(--accent-wash);border-color:var(--accent)}
+.mobile-flow button.pulse,.mobile-flow button.hot{background:var(--accent);color:var(--accent-ink)}
+.mobile-flow button{transition:background-color .22s,color .22s}
+.flow-stage p{font-size:.9rem;line-height:1.4;margin-top:8px}
+#architecture .arch-readout{display:none}
+.flow-controls{gap:4px}
+.flow-play button{padding-inline:6px}
+}
+@media(max-width:600px){.flow-choices{display:grid;grid-template-columns:1fr 1fr;width:100%}.flow-controls button{padding:8px}.flow-play{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){#architecture *{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -708,7 +756,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
     <div class="cv-summary">
       <p>I build data platforms and AI tools for teams across manufacturing, commercial operations and finance.</p>
       <p>At Hexion, I lead a five-person team of analysts and vendor partners. My work spans Palantir Foundry, Databricks and Power BI, from connecting enterprise systems to delivering reports for the executive team and board.</p>
-      <div class="cv-links"><a class="btn btn-primary" href="#work">Selected work ↓</a><a href="https://linkedin.com/in/priyatham9">LinkedIn ↗</a><a href="mailto:priyatham9@gmail.com">Email ↗</a></div>
+      <div class="cv-links"><a class="btn btn-primary" href="#work">Selected work ↓</a><a href="#architecture">Tech stack ↓</a><a href="https://linkedin.com/in/priyatham9">LinkedIn ↗</a><a href="mailto:priyatham9@gmail.com">Email ↗</a></div>
     </div>
   </div>
   <nav class="wrap outcomes" id="impact" aria-label="Career impact">
@@ -717,6 +765,34 @@ section[id], footer[id] { scroll-margin-top: 0; }
     <a href="#platform"><strong>80+</strong>Improvements delivered across global sites</a>
     <a href="#wins"><strong>5</strong>Company awards for leadership, transformation and delivery</a>
   </nav>
+</section>
+<section class="arch" id="architecture">
+  <div class="arch-head">
+    <h2 class="arch-title display">My technology stack</h2>
+    <span class="label">19 tools &amp; components &nbsp; / &nbsp; 5 layers</span>
+  </div>
+  <div class="wrap flow-controls">
+    <div role="group" aria-label="Explore a data path" class="flow-choices">
+      <button type="button" aria-pressed="true">Full stack</button><button type="button" aria-pressed="false">Reporting</button><button type="button" aria-pressed="false">AI assistants</button><button type="button" aria-pressed="false">Optimization</button>
+    </div>
+    <div class="flow-play"><button id="flowReplay" type="button">↻ Replay</button><button type="button" id="flowPause">Ⅱ Pause</button></div>
+  </div>
+  <div class="wrap"><p id="flowNote">Select a tool to see what it connects to, or follow a path from source to outcome.</p></div>
+  <div class="arch-body">
+    <svg id="archSvg" viewBox="0 0 1110 312" role="group"
+         aria-label="Architecture diagram in five tiers. Source systems - SAP, Dynamics 365, Icertis, Benchmark ESG and site data - feed a Databricks medallion pipeline of bronze, silver and gold layers. That flows into governance: Unity Catalog, a Palantir Foundry ontology and a digital twin. Those feed an intelligence tier of MCP architecture, natural-language-query agents, linear-programming optimization and Power BI with Microsoft Fabric, which produce board reporting, regulatory filings, site safety action and spend analytics."></svg>
+  </div>
+  <div class="wrap mobile-flow" id="mobileFlow"></div>
+  <div class="arch-readout" aria-live="polite" aria-atomic="true" id="archReadout">
+    <span class="ro-hint">19 components · 5 tiers · source systems through to executive decisions</span>
+  </div>
+  <ul class="sr-only">
+    <li>Source systems: SAP, Dynamics 365, Icertis, Benchmark ESG (Gensuite), site and plant data.</li>
+    <li>Databricks medallion pipeline: bronze, silver, gold.</li>
+    <li>Governance: Unity Catalog, Foundry ontology, digital twin.</li>
+    <li>Intelligence: MCP architecture, NLQ agents, LP optimization, Power BI and Fabric.</li>
+    <li>Decisions: board and ELT reporting, regulatory filings, site action, spend analytics.</li>
+  </ul>
 </section>
 <section class="section" id="work">
   <div class="wrap section-grid">
@@ -1078,7 +1154,7 @@ section[id], footer[id] { scroll-margin-top: 0; }
 
     var TIERS = [
       { x: 24,  label: "SOURCE SYSTEMS" },
-      { x: 248, label: "MEDALLION / DATABRICKS" },
+      { x: 248, label: "DATABRICKS" },
       { x: 472, label: "GOVERNANCE" },
       { x: 696, label: "INTELLIGENCE" },
       { x: 920, label: "DECISIONS" }
@@ -1179,88 +1255,126 @@ section[id], footer[id] { scroll-margin-top: 0; }
     svg.appendChild(gPts);
     svg.appendChild(gNodes);
 
-    function clear() {
-      svg.classList.remove("dim");
-      Array.prototype.forEach.call(svg.querySelectorAll(".hot,.near"), function (n) {
-        n.classList.remove("hot"); n.classList.remove("near");
+    var mobile=document.getElementById('mobileFlow');
+    var controls=Array.from(document.querySelectorAll('.flow-choices button'));
+    var pause=document.getElementById('flowPause'), replay=document.getElementById('flowReplay');
+    var note=document.getElementById('flowNote'), initial=readout.innerHTML;
+    var notes=[note.textContent,'Executive reporting · SAP transactions move through Databricks and Unity Catalog into Power BI for board reporting.','AI assistants · Dynamics 365 records connect to the Foundry ontology so teams can query customer data in plain language.','Optimization · A sample path from operational records through a digital twin to a model that ranks commercial opportunities.'];
+    var paths=[[],[0,5,6,7,10,19],[1,5,6,7,8,11,14,15],[0,5,6,7,8,9,13,17]];
+    var mode=0, pinned='', hover='', paused=reduced, elapsed=0, frame=0, last=0, visible=false;
+    var stages=[], dots=[], active=[], route=[], lastBeat=-1;
+    var small=window.matchMedia('(max-width:960px)');
+    var preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    preference.addEventListener('change',function(e){if(e.matches){paused=true;elapsed=0;render();sync();}});
+    TIERS.forEach(function(t,i){
+      var stage=document.createElement('div');stage.className='flow-stage';
+      var label=document.createElement('h3');label.textContent='0'+(i+1)+'  /  '+t.label;
+      var row=document.createElement('div'), desc=document.createElement('p');desc.hidden=true;desc.setAttribute('aria-live','polite');
+      stage.append(label,row,desc);mobile.append(stage);stages.push({box:stage,desc:desc});
+      NODES[i].forEach(function(n,j){
+        var key=i+'-'+j, b=document.createElement('button');b.type='button';b.textContent=n.t;
+        row.append(b);nodeEls[key].mobile=b;
       });
-      readout.innerHTML = '<span class="ro-hint">19 components · 5 tiers · source systems through to executive decisions</span>';
-    }
-    function focusNode(key) {
-      clear();
-      svg.classList.add("dim");
-      nodeEls[key].g.classList.add("hot");
-      edgeEls.forEach(function (e, i) {
-        if (e.from === key || e.to === key) {
-          e.el.classList.add("hot");
-          var other = e.from === key ? e.to : e.from;
-          if (nodeEls[other]) nodeEls[other].g.classList.add("near");
-          Array.prototype.forEach.call(gPts.querySelectorAll('[data-edge="' + i + '"]'), function (p) {
-            p.classList.add("hot");
-          });
-        }
+    });
+    edgeEls.forEach(function(e,i){
+      var length=e.el.getTotalLength();e.samples=[];
+      for(var j=0;j<=64;j++)e.samples.push(e.el.getPointAtLength(j*length/64));
+      var group=el('g',{'class':'a-pt','data-edge':i,'pointer-events':'none'});
+      var halo=el('circle',{r:8,fill:'var(--accent)',opacity:'.15'});
+      var core=el('circle',{r:3.1,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':1});
+      group.append(halo,core);gPts.appendChild(group);dots.push(group);
+    });
+    function mark(key,cls,on){var n=nodeEls[key];[n.g,n.mobile].forEach(function(b){b.classList.toggle(cls,on);});}
+    function render(){
+      var key=pinned||hover;
+      svg.classList.toggle('dim',!!key);
+      active=[];route=[];lastBeat=-1;
+      stages.forEach(function(s){s.desc.hidden=true;s.box.classList.remove('lit');});
+      Object.keys(nodeEls).forEach(function(k){
+        var n=nodeEls[k];['path-on','pulse','near','hot'].forEach(function(c){mark(k,c,false);});
+        [n.g,n.mobile].forEach(function(b){b.setAttribute('aria-pressed',String(k===pinned));});
       });
-      var d = nodeEls[key].data;
-      readout.innerHTML = '<span class="ro-key"></span><span class="ro-val"></span>';
-      readout.firstChild.textContent = d.t;
-      readout.lastChild.textContent = d.d;
-    }
-    Object.keys(nodeEls).forEach(function (key) {
-      var g = nodeEls[key].g;
-      g.addEventListener("pointerenter", function () { focusNode(key); });
-      g.addEventListener("click", function () { focusNode(key); });
-      g.addEventListener("focus", function () { focusNode(key); });
-      g.addEventListener("blur", clear);
-    });
-    svg.addEventListener("pointerleave", clear);
-
-    if (reduced) return;
-    var SAMPLES = 48;
-    edgeEls.forEach(function (e) {
-      var len = e.el.getTotalLength();
-      var pts = [];
-      for (var i = 0; i <= SAMPLES; i++) {
-        var pt = e.el.getPointAtLength((i / SAMPLES) * len);
-        pts.push([pt.x, pt.y]);
-      }
-      e.pts = pts;
-    });
-
-    var particles = [];
-    edgeEls.forEach(function (e, i) {
-      var count = e.pts.length > 2 ? 2 : 1;
-      for (var k = 0; k < count; k++) {
-        var c = el("circle", { class: "a-pt", r: 2.6, cx: -10, cy: -10, "data-edge": i });
-        gPts.appendChild(c);
-        particles.push({
-          el: c, edge: e,
-          p: (k / count) + (i % 5) * 0.11,
-          speed: 0.0022 + ((i % 4) * 0.0004)
-        });
-      }
-    });
-
-    var running = true;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { running = en.isIntersecting; });
-    }, { threshold: 0 });
-    io.observe(svg);
-
-    function tick() {
-      if (running) {
-        for (var i = 0; i < particles.length; i++) {
-          var pa = particles[i];
-          pa.p += pa.speed;
-          if (pa.p > 1) pa.p -= 1;
-          var pts = pa.edge.pts;
-          var pt = pts[Math.floor(pa.p * SAMPLES)];
-          pa.el.setAttribute("cx", pt[0]);
-          pa.el.setAttribute("cy", pt[1]);
+      edgeEls.forEach(function(e,i){
+        var connected=!!key&&(e.from===key||e.to===key);
+        var path=!key&&mode!==0&&paths[mode].includes(i);
+        dots[i].classList.toggle('hot',connected);e.el.classList.toggle('hot',connected);e.el.classList.toggle('path-on',path);
+        e.el.classList.toggle('quiet',!!mode&&!key&&!path);
+        if(connected)mark(e.from===key?e.to:e.from,'near',true);
+        if(path){mark(e.from,'path-on',true);mark(e.to,'path-on',true);}
+        if(key?connected:(!mode||path))active.push(i);
+        dots[i].style.display='none';
+      });
+      if(key){
+        mark(key,'hot',true);
+        var n=nodeEls[key].data, info=stages[Number(key[0])].desc;
+        info.textContent=n.d;info.hidden=false;
+        readout.innerHTML='<span class="ro-key"></span><span class="ro-val"></span>';
+        readout.firstChild.textContent=n.t;readout.lastChild.textContent=n.d;
+      }else{
+        readout.innerHTML=initial;
+        if(mode){
+          active=paths[mode];route=[edgeEls[active[0]].from].concat(active.map(function(i){return edgeEls[i].to;}));
+          readout.firstChild.textContent=route.map(function(k){return nodeEls[k].data.t;}).join(' → ');
         }
       }
-      requestAnimationFrame(tick);
+      controls.forEach(function(b,i){b.setAttribute('aria-pressed',String(mode===i&&!pinned));});
+      note.textContent=pinned?'Select the same tool again to return to the diagram.':notes[mode];
+      pause.textContent=paused?'▶ Play':'Ⅱ Pause';
+      draw();
     }
-    requestAnimationFrame(tick);
+    function draw(){
+      var step=route.length?elapsed/820%route.length:elapsed/1300%5;
+      var beat=Math.floor(step);
+      if(beat!==lastBeat){
+        lastBeat=beat;
+        stages.forEach(function(s,i){s.box.classList.toggle('lit',!paused&&!pinned&&!hover&&i===(route.length?Number(route[beat][0]):beat));});
+        Object.keys(nodeEls).forEach(function(k){mark(k,'pulse',!paused&&(!route.length?small.matches&&!pinned&&!hover&&Number(k[0])===beat:k===route[beat]));});
+      }
+      if(small.matches){
+        if(!paused&&!hover&&!pinned){
+          var stage=route.length?Number(route[beat][0]):beat;
+          var next=route.length&&route[beat+1]?Number(route[beat+1][0]):stage+1;
+          stages[stage].box.style.setProperty('--travel',next===stage?'0%':Math.min(100,Math.max(0,(step-beat-.18)*132))+'%');
+        }
+        return;
+      }
+      active.forEach(function(i,j){
+        var e=edgeEls[i], dot=dots[i], seq=route.length>0;
+        if((paused&&elapsed===0)||(seq&&beat!==j)){dot.style.display='none';return;}
+        var p=seq?Math.max(0,Math.min(1,(step-beat-.24)/.76)):(elapsed/(2250+270*(i%4))+i*.381966)%1;
+        var x=p*64,k=Math.min(63,Math.floor(x)),a=e.samples[k],b=e.samples[k+1];
+        dot.style.display='';dot.setAttribute('transform','translate('+(a.x+(b.x-a.x)*(x-k))+' '+(a.y+(b.y-a.y)*(x-k))+')');
+        dot.setAttribute('opacity',Math.min(1,p*7,(1-p)*7)*(seq||pinned||hover?1:.78));
+      });
+    }
+    function tick(now){
+      frame=0;if(paused||!visible||document.hidden)return;
+      if(last)elapsed+=Math.min(60,now-last);last=now;draw();frame=requestAnimationFrame(tick);
+    }
+    function sync(){
+      if(frame)cancelAnimationFrame(frame);frame=0;last=0;
+      if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+    }
+    function select(i){mode=i;pinned=hover='';elapsed=0;render();sync();}
+    controls.forEach(function(b,i){b.onclick=function(){select(i);};});
+    pause.onclick=function(){paused=!paused;render();sync();};
+    replay.onclick=function(){paused=false;select(mode);};
+    Object.keys(nodeEls).forEach(function(k){
+      var n=nodeEls[k];
+      function toggle(){hover='';pinned=pinned===k?'':k;render();}
+      n.mobile.onclick=toggle;n.g.addEventListener('click',toggle);
+      n.g.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!pinned){hover=k;render();}});
+      n.g.addEventListener('pointerleave',function(){if(hover===k){hover='';render();}});
+      n.g.addEventListener('focus',function(){if(!pinned){hover=k;render();}});
+      n.g.addEventListener('blur',function(){if(hover===k){hover='';render();}});
+      n.g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+    });
+    document.getElementById('architecture').addEventListener('keydown',function(e){if(e.key==='Escape')select(mode);});
+    small.addEventListener('change',render);document.addEventListener('visibilitychange',sync);
+    render();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync();}).observe(document.getElementById('architecture'));
+    }else{visible=true;sync();}
   })();
 
   /* scroll progress */
