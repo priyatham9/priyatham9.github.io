@@ -125,16 +125,16 @@ def technology_stack(page, origin):
         const dot = document.querySelector('#archSvg .a-pt')
         if (!dot || !dot.hasAttribute('transform')) return false
         const first = dot.getAttribute('transform')
-        return new Promise(resolve => requestAnimationFrame(() =>
-            resolve(first !== dot.getAttribute('transform'))))
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() =>
+            resolve(first !== dot.getAttribute('transform')))))
     }""", timeout=8000)
     for name, length in [("Reporting", 6), ("AI assistants", 8), ("Optimization", 8)]:
         page.locator(".flow-choices").get_by_text(name, exact=True).click()
         expect(svg.locator(".a-edge.path-on")).to_have_count(length)
-    page.locator("#flowPause").click()
-    expect(page.locator("#flowPause")).to_contain_text("Play")
-    page.locator("#flowReplay").click()
-    expect(page.locator("#flowPause")).to_contain_text("Pause")
+    expect(page.locator("#flowPause, #flowReplay")).to_have_count(0)
+    page.emulate_media(reduced_motion="reduce")
+    expect(svg.locator(".a-pt:visible")).to_have_count(0)
+    page.emulate_media(reduced_motion="no-preference")
     node = svg.locator('[data-key="2-1"]')
     node.press("Enter")
     expect(page.locator("#archReadout")).to_contain_text("Account 360")
@@ -143,7 +143,7 @@ def technology_stack(page, origin):
     page.set_viewport_size({"width": 390, "height": 844})
     page.emulate_media(reduced_motion="reduce")
     page.reload()
-    expect(page.locator("#flowPause")).to_contain_text("Play")
+    expect(page.locator("html.is-still")).to_have_count(1)
     mobile = page.locator("#mobileFlow")
     expect(mobile.locator("button")).to_have_count(19)
     mobile.get_by_text("Dynamics 365", exact=True).click()
